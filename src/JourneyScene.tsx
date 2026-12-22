@@ -19,22 +19,27 @@ const journeyPhotos = [
   {
     title: 'City at dusk',
     url: 'https://images.unsplash.com/photo-1771450092348-5f33e2cc2963?auto=format&fit=crop&fm=jpg&q=55&w=1800',
-    z: -72,
+    z: -67,
   },
   {
     title: 'Modern architecture',
     url: 'https://images.unsplash.com/photo-1745015446589-7ee6f702d8c1?auto=format&fit=crop&fm=jpg&q=55&w=1800',
-    z: -110,
+    z: -99,
+  },
+  {
+    title: 'Building security systems',
+    url: 'https://images.unsplash.com/photo-1677863760717-eec0ac3b911a?auto=format&fit=crop&fm=jpg&q=55&w=1800',
+    z: -131,
   },
   {
     title: 'Server infrastructure',
     url: 'https://images.unsplash.com/photo-1564457461758-8ff96e439e83?auto=format&fit=crop&fm=jpg&q=55&w=1800',
-    z: -148,
+    z: -163,
   },
   {
     title: 'Integrated command centre',
-    url: 'https://images.unsplash.com/photo-1677863760717-eec0ac3b911a?auto=format&fit=crop&fm=jpg&q=55&w=1800',
-    z: -185,
+    url: 'https://images.unsplash.com/photo-1782945217386-300f33f22069?auto=format&fit=crop&fm=jpg&q=55&w=1800',
+    z: -195,
   },
 ];
 
@@ -54,7 +59,7 @@ function PhotoPanel({ url, z }: { url: string; z: number }) {
 function JourneyWorld({ progress, reducedMotion }: SceneProps) {
   const cameraTarget = useRef(new THREE.Vector3());
   const smooth = useRef(0);
-  const activePhoto = Math.min(5, Math.floor(progress * 6));
+  const activePhoto = Math.min(6, Math.floor(progress * 7));
   const visiblePhotos = useMemo(
     () => journeyPhotos.filter((_, index) => Math.abs(index - activePhoto) <= 1),
     [activePhoto],
