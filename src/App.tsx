@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Cable, Camera, ChevronDown, Cpu, Layers3, Menu, Network, RadioTower, ShieldCheck, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Cable, Camera, Cpu, Menu, Network, RadioTower, ShieldCheck, X } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import JourneyScene from './JourneyScene';
 
 const chapters = [
@@ -56,6 +58,20 @@ export default function App() {
     window.addEventListener('resize', update);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [chapterIds]);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.chapter-content, .hero-content').forEach((element) => {
+        gsap.fromTo(element, { y: 42, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 1.05, ease: 'power3.out',
+          scrollTrigger: { trigger: element.closest('section'), start: 'top 72%', once: true },
+        });
+      });
+    });
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   const jumpTo = (id: string) => {
     setMenuOpen(false);
