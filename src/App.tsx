@@ -84,7 +84,7 @@ export default function App() {
     <header className="topbar">
       <button className="brand" onClick={() => jumpTo('origin')} aria-label="Back to beginning">
         <span className="brand-mark"><span /></span>
-        <span className="brand-copy"><strong>ELV<span>.</span></strong><small>ENGINEERING THE CONNECTED WORLD</small></span>
+        <span className="brand-copy"><strong>CPS<span>.</span></strong><small>COSMIQUE PERFECT SOLUTIONS</small></span>
       </button>
       <nav className="desktop-nav" aria-label="Main navigation">
         {chapters.map(c => <button key={c.id} className={active === c.id ? 'nav-link active' : 'nav-link'} onClick={() => jumpTo(c.id)}>{c.number} <span>{c.tag.replace('THE ', '')}</span></button>)}
@@ -100,7 +100,7 @@ export default function App() {
 
     <section className="chapter hero" id="origin">
       <div className="hero-content">
-        <p className="eyebrow"><span className="eyebrow-dot" /> INTELLIGENT INFRASTRUCTURE / 2026</p>
+        <p className="eyebrow"><span className="eyebrow-dot" /> COSMIQUE PERFECT SOLUTIONS / CPS</p>
         <h1>THE WORLD<br /><em>WORKS BETTER</em><br />WHEN IT'S CONNECTED.</h1>
         <p className="hero-copy">We engineer the systems behind safer spaces, smarter buildings and seamless operations.</p>
         <button className="round-link" onClick={() => jumpTo('atmosphere')}><span>EXPLORE THE JOURNEY</span><i><ArrowDown size={17} /></i></button>
@@ -128,10 +128,10 @@ export default function App() {
         <p className="eyebrow"><span className="eyebrow-dot" /> THE NEXT CONNECTION STARTS HERE</p>
         <h2>LET'S BUILD<br /><em>WHAT'S NEXT.</em></h2>
         <p>Have a project in mind? Let's talk about the infrastructure that will bring it to life.</p>
-        <a className="contact-button" href="mailto:hello@example.com">START A PROJECT <ArrowUpRight size={16} /></a>
-        <small className="contact-note">CONTACT EMAIL TO BE CONFIGURED</small>
+        <div className="contact-actions"><a className="contact-button" href="mailto:dapsydope@gmail.com?subject=Project%20Enquiry%20-%20CPS">EMAIL CPS <ArrowUpRight size={16} /></a><a className="contact-button" href="tel:+2348032212968">CALL CPS <ArrowUpRight size={16} /></a></div>
+        <div className="contact-details"><a href="mailto:dapsydope@gmail.com">dapsydope@gmail.com</a><a href="tel:+2348032212968">+234 803 221 2968</a><span>4 Ajibowu Street, Thomas Estate, Ajah, Lagos, Nigeria</span></div>
       </div>
-      <footer><span>ELV. / INTELLIGENT INFRASTRUCTURE</span><span>ENGINEERED TO CONNECT.</span><button onClick={() => jumpTo('origin')}>BACK TO TOP ↑</button></footer>
+      <footer><span>CPS. / COSMIQUE PERFECT SOLUTIONS</span><span>ENGINEERED TO CONNECT.</span><button onClick={() => jumpTo('origin')}>BACK TO TOP ↑</button></footer>
     </section>
   </main>;
 }
