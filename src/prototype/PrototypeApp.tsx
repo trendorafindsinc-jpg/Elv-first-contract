@@ -4,12 +4,12 @@ import { Canvas } from '@react-three/fiber';
 import PrototypeWorld from './PrototypeWorld';
 
 const chapters = [
-  { id: 'origin', no: '01', label: 'ORIGIN', kicker: 'A CONNECTED WORLD', title: <>Everything begins<br /><em>with a signal.</em>, copy: 'A connected world is not an accident. It is engineered — layer by layer, system by system.' },
-  { id: 'sky', no: '02', label: 'ATMOSPHERE', kicker: 'FROM DISTANCE TO DETAIL', title: <>Intelligence moves<br /><em>through everything.</em>, copy: 'Invisible networks link people, places and the systems that keep modern life moving.' },
-  { id: 'city', no: '03', label: 'CITY', kicker: 'THE BUILT ENVIRONMENT', title: <>A smarter city starts<br /><em>beneath the surface.</em>, copy: 'Every responsive space depends on infrastructure planned with precision and built to work together.' },
-  { id: 'building', no: '04', label: 'BUILDING', kicker: 'SYSTEMS THAT WORK AS ONE', title: <>One building.<br /><em>One intelligent system.</em>, copy: 'Security, access, fire detection, communications and automation — connected by design.' },
-  { id: 'network', no: '05', label: 'NETWORK CORE', kicker: 'THE NERVOUS SYSTEM', title: <>Every connection<br /><em>has a purpose.</em>, copy: 'Structured cabling, fibre and network infrastructure make dependable operations possible.' },
-  { id: 'command', no: '06', label: 'COMMAND', kicker: 'TOTAL VISIBILITY', title: <>See the whole picture.<br /><em>Take control.</em>, copy: 'Integrated systems turn complex infrastructure into a coordinated environment.' },
+  { id: 'origin', no: '01', label: 'ORIGIN', kicker: 'A CONNECTED WORLD', title: <>Everything begins<br /><em>with a signal.</em></>, copy: 'A connected world is not an accident. It is engineered — layer by layer, system by system.' },
+  { id: 'sky', no: '02', label: 'ATMOSPHERE', kicker: 'FROM DISTANCE TO DETAIL', title: <>Intelligence moves<br /><em>through everything.</em></>, copy: 'Invisible networks link people, places and the systems that keep modern life moving.' },
+  { id: 'city', no: '03', label: 'CITY', kicker: 'THE BUILT ENVIRONMENT', title: <>A smarter city starts<br /><em>beneath the surface.</em></>, copy: 'Every responsive space depends on infrastructure planned with precision and built to work together.' },
+  { id: 'building', no: '04', label: 'BUILDING', kicker: 'SYSTEMS THAT WORK AS ONE', title: <>One building.<br /><em>One intelligent system.</em></>, copy: 'Security, access, fire detection, communications and automation — connected by design.' },
+  { id: 'network', no: '05', label: 'NETWORK CORE', kicker: 'THE NERVOUS SYSTEM', title: <>Every connection<br /><em>has a purpose.</em></>, copy: 'Structured cabling, fibre and network infrastructure make dependable operations possible.' },
+  { id: 'command', no: '06', label: 'COMMAND', kicker: 'TOTAL VISIBILITY', title: <>See the whole picture.<br /><em>Take control.</em></>, copy: 'Integrated systems turn complex infrastructure into a coordinated environment.' },
 ];
 
 export default function PrototypeApp() {
