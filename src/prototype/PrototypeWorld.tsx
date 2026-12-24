@@ -34,7 +34,7 @@ function City() {
 function BuildingCutaway() {
   return <group position={[0,0,-88]}>
     <mesh position={[0,5,0]}><boxGeometry args={[14,11,10]}/><meshPhysicalMaterial color="#2e7894" transparent opacity={.13} roughness={.2} metalness={.25} transmission={.25}/></mesh>
-    {[0,1,2,3].map(i=><mesh key={i} position={[0,1+i*2.65,0]}><boxGeometry args={[14,.12,10]}/><meshStandardMaterial color="#5ec9e8" metalness:.5 emissive="#0b4861" emissiveIntensity={.6}/></mesh>)}
+    {[0,1,2,3].map(i=><mesh key={i} position={[0,1+i*2.65,0]}><boxGeometry args={[14,.12,10]}/><meshStandardMaterial color="#5ec9e8" metalness={.5} emissive="#0b4861" emissiveIntensity={.6}/></mesh>)}
     {[-5.8,5.8].map(x=><mesh key={x} position={[x,5,0]}><boxGeometry args={[.18,11,10]}/><meshStandardMaterial color="#4e9fbb" metalness:.65 roughness:.25/></mesh>)}
     {Array.from({length:18},(_,i)=><group key={i} position={[-5.2+(i%6)*2.05,.7+Math.floor(i/6)*2.65,5.12]}>
       <mesh><boxGeometry args={[.42,.55,.1]}/><meshBasicMaterial color={i%3===0?'#5dffc8':'#43cfff'}/></mesh>
@@ -51,7 +51,7 @@ function ServerRoom() {
     {Array.from({length:7},(_,i)=><group key={i} position={[-7.5+i*2.5,4.7,5.7]}>
       <mesh><boxGeometry args={[1.65,8.9,.75]}/><meshStandardMaterial color="#1d3547" metalness={.75} roughness={.28}/></mesh>
       {Array.from({length:9},(_,j)=><group key={j} position={[0,3.75-j*.88,.4]}>
-        <mesh><boxGeometry args={[1.36,.58,.09]}/><meshStandardMaterial color="#07111b" metalness:.4/></mesh>
+        <mesh><boxGeometry args={[1.36,.58,.09]}/><meshStandardMaterial color="#07111b" metalness={.4}/></mesh>
         {[-.48,-.34,.34,.48].map((x,k)=><mesh key={k} position={[x,0,.06]}><sphereGeometry args={[.035,6,6]}/><meshBasicMaterial color={(i+j+k)%3===0?'#60ffd0':'#45c9ff'}/></mesh>)}
       </group>)}
     </group>)}
