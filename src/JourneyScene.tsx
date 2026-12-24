@@ -1,6 +1,6 @@
-import { useMemo, useRef } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Stars } from '@react-three/drei';
+import { Stars, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
 type SceneProps = { progress: number; reducedMotion: boolean };
@@ -85,6 +85,17 @@ function CommandCentre() {
   </group>;
 }
 
+function PhotoBackdrop({ url, z }: { url: string; z: number }) {
+  const texture = useTexture(url);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  return <mesh position={[0, 2, z]}>
+    <planeGeometry args={[68, 38]} />
+    <meshBasicMaterial map={texture} transparent opacity={0.34} depthWrite={false} toneMapped={false} />
+  </mesh>;
+}
+
 function JourneyWorld({ progress, reducedMotion }: SceneProps) {
   const smooth = useRef(0);
   const lookAt = useRef(new THREE.Vector3());
@@ -104,6 +115,12 @@ function JourneyWorld({ progress, reducedMotion }: SceneProps) {
     <ambientLight intensity={0.85} />
     <directionalLight position={[10, 14, 12]} intensity={1.5} color="#b9e6ff" />
     <Stars radius={190} depth={130} count={reducedMotion ? 650 : 1450} factor={3.2} saturation={0.25} fade speed={reducedMotion ? 0 : 0.12} />
+    <Suspense fallback={null}>
+      <PhotoBackdrop url="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=55" z={-83} />
+      <PhotoBackdrop url="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=55" z={-124} />
+      <PhotoBackdrop url="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=55" z={-157} />
+      <PhotoBackdrop url="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1400&q=55" z={-190} />
+    </Suspense>
     <Earth /><City /><IntelligentBuilding /><ServerRoom /><CommandCentre />
   </>;
 }
