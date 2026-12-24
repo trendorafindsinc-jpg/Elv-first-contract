@@ -8,8 +8,9 @@ const photos:Record<string,{url:string;alt:string}> = {
   live:{url:'https://lirp.cdn-website.com/b6353a2b/dms3rep/multi/opt/20250815_115315-b1451ed2-dc4e046d-640w.jpg',alt:'Completed surveillance rack with connected cameras and live monitoring display'},
 };
 export default function JourneyScene({activeStage,reducedMotion}:Props){
+  const photo=photos[activeStage]||photos.survey;
   return <div className={`journey-photo ${reducedMotion?'reduced':''}`} aria-hidden="true">
-    {Object.entries(photos).map(([key,photo])=><div key={key} className={`journey-photo-layer ${activeStage===key?'is-active':''}`} style={{backgroundImage:`url("${photo.url}")`}}/> )}
+    <div key={activeStage} className="journey-photo-layer is-active" role="presentation" style={{backgroundImage:`url("${photo.url}")`}}/>
     <div className="journey-photo-vignette"/>
   </div>;
 }
