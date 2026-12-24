@@ -54,7 +54,7 @@ function IntelligentBuilding() {
 }
 
 function ServerRoom() {
-  return <group position={[0, 0, -153]}>
+  return <group position={[0, 0, -137]}>
     <mesh position={[0, -1, 0]}><boxGeometry args={[28, 0.25, 18]} /><meshStandardMaterial color="#102a40" metalness={0.65} roughness={0.4} /></mesh>
     {[-9, -4.5, 0, 4.5, 9].map((x, i) => <group key={x} position={[x, 3.1, -1]}>
       <mesh><boxGeometry args={[3.1, 8.2, 2.6]} /><meshStandardMaterial color="#101e2d" metalness={0.82} roughness={0.27} /></mesh>
@@ -71,7 +71,7 @@ function ServerRoom() {
 }
 
 function CommandCentre() {
-  return <group position={[0, 0, -202]}>
+  return <group position={[0, 0, -170]}>
     <mesh position={[0, -2.4, -1]}><cylinderGeometry args={[10, 11, 0.45, 48]} /><meshStandardMaterial color="#102a40" metalness={0.75} roughness={0.32} /></mesh>
     {[-7.5, -2.5, 2.5, 7.5].map((x, i) => <group key={x} position={[x, 2.4, -3]}>
       <mesh><boxGeometry args={[4.2, 3, 0.22]} /><meshStandardMaterial color="#071522" metalness={0.5} roughness={0.3} /></mesh>
