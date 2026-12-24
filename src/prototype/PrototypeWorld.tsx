@@ -5,9 +5,9 @@ import * as THREE from 'three';
 
 type Props = { progress: number; reducedMotion: boolean };
 
-function Earth() {
+function Earth({reducedMotion}:{reducedMotion:boolean}) {
   const group = useRef<THREE.Group>(null);
-  useFrame((_, delta) => { if (group.current) group.current.rotation.y += delta * .035; });
+  useFrame((_, delta) => { if (!reducedMotion && group.current) group.current.rotation.y += delta * .035; });
   return <group ref={group} position={[0, 1.2, -22]}>
     <mesh><sphereGeometry args={[6.8, 48, 48]}/><meshStandardMaterial color="#123c5b" roughness={.78} metalness={.12}/></mesh>
     <mesh scale={1.025}><sphereGeometry args={[6.8, 48, 48]}/><meshBasicMaterial color="#42c8ff" transparent opacity={.12} side={THREE.BackSide}/></mesh>
@@ -76,13 +76,15 @@ function CommandCentre() {
 
 export default function PrototypeWorld({progress,reducedMotion}:Props) {
   const cameraTarget = useRef(new THREE.Vector3());
+  const cameraPosition = useRef(new THREE.Vector3());
   const smooth = useRef(0);
   useFrame(({camera},delta)=>{
     smooth.current=THREE.MathUtils.damp(smooth.current,progress,reducedMotion?12:2.4,delta);
     const p=smooth.current;
     const z=THREE.MathUtils.lerp(14,-176,p);
     const x=Math.sin(p*Math.PI*2)*1.2;
-    camera.position.lerp(new THREE.Vector3(x,2.6-p*1.2,z),1-Math.exp(-delta*3.2));
+    cameraPosition.current.set(x,2.6-p*1.2,z);
+    camera.position.lerp(cameraPosition.current,1-Math.exp(-delta*3.2));
     cameraTarget.current.set(0,1.6,z-13);
     camera.lookAt(cameraTarget.current);
   });
@@ -94,6 +96,6 @@ export default function PrototypeWorld({progress,reducedMotion}:Props) {
     <pointLight position={[0,5,-90]} intensity={22} color="#28bde9" distance={34}/>
     <pointLight position={[0,6,-125]} intensity={18} color="#2aa9d8" distance={32}/>
     <Stars radius={190} depth={140} count={1800} factor={3} saturation={.35} fade speed={reducedMotion?0:.12}/>
-    <Earth/><City/><BuildingCutaway/><ServerRoom/><CommandCentre/>
+    <Earth reducedMotion={reducedMotion}/><City/><BuildingCutaway/><ServerRoom/><CommandCentre/>
   </>;
 }
