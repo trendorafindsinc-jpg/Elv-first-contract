@@ -13,6 +13,17 @@ const chapters = [
   { id:'complete', number:'05', tag:'THE INTELLIGENT BUILDING', eyebrow:'05 / READY FOR REAL LIFE', title:'A building that works as one.', copy:'The finished environment brings its low-voltage systems together — helping people communicate, move safely, monitor critical spaces and manage the building with greater confidence.', detail:'System handover · User orientation · Operational readiness' },
 ];
 
+const seoPages = [
+  ['CCTV & Video Surveillance','/services/cctv-video-surveillance-lagos/'],
+  ['Access Control Systems','/services/access-control-systems-lagos/'],
+  ['Fire Detection & Alarm','/services/fire-alarm-detection-lagos/'],
+  ['Structured Cabling','/services/structured-cabling-lagos/'],
+  ['Networking & Fibre','/services/networking-fibre-optic-lagos/'],
+  ['Intercom & Public Address','/services/intercom-public-address-lagos/'],
+  ['Building Automation','/services/building-automation-lagos/'],
+  ['ELV Integration & Commissioning','/services/elv-system-integration-commissioning-lagos/'],
+];
+
 const capabilities = [
   { icon:Camera,title:'Video surveillance',text:'CCTV design, coverage planning and monitoring.' },
   { icon:ShieldCheck,title:'Access control',text:'Managed entry, credentials and secure movement.' },
@@ -71,6 +82,7 @@ export default function App(){
       <p className="eyebrow"><span className="eyebrow-dot"/> THE ELV DISCIPLINES</p><h2>ONE BUILDING.<br/><em>MANY SYSTEMS.</em></h2>
       <p className="services-intro">CPS delivers coordinated ELV and intelligent-building solutions for residential, commercial and institutional environments.</p>
       <div className="capability-grid">{capabilities.map(({icon:Icon,title,text})=><article className="capability" key={title}><Icon size={18}/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+      <nav className="service-seo-links" aria-label="Explore individual CPS services"><p>EXPLORE OUR SERVICES</p>{seoPages.map(([label,url])=><a key={url} href={url}>{label} <ArrowUpRight size={13}/></a>)}</nav>
       <a className="tour-link" href="/tour.html">TAKE THE INTERACTIVE 3D HOUSE TOUR <ArrowUpRight size={16}/></a>
     </div></section>
     <section className="contact-section" id="contact"><div className="contact-content">
