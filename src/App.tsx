@@ -14,14 +14,14 @@ const chapters = [
 ];
 
 const capabilities = [
-  { icon:Camera,title:'Video surveillance',text:'CCTV design, coverage planning and monitoring.' },
-  { icon:ShieldCheck,title:'Access control',text:'Managed entry, credentials and secure movement.' },
-  { icon:Flame,title:'Fire & life safety',text:'Detection, alarm and emergency notification.' },
-  { icon:Cable,title:'Structured cabling',text:'Organised physical infrastructure for every connection.' },
-  { icon:Network,title:'Networking & fibre',text:'Data networks, fibre links and communications.' },
-  { icon:RadioTower,title:'Intercom & PA',text:'Clear communication across buildings and sites.' },
-  { icon:Cpu,title:'Building automation',text:'Integrated controls and responsive environments.' },
-  { icon:CheckCircle2,title:'Integration & support',text:'Testing, commissioning and dependable handover.' },
+  { icon:Camera,title:'Video surveillance',text:'CCTV design, coverage planning and monitoring.',slug:'cctv-video-surveillance' },
+  { icon:ShieldCheck,title:'Access control',text:'Managed entry, credentials and secure movement.',slug:'access-control' },
+  { icon:Flame,title:'Fire & life safety',text:'Detection, alarm and emergency notification.',slug:'fire-detection-life-safety' },
+  { icon:Cable,title:'Structured cabling',text:'Organised physical infrastructure for every connection.',slug:'structured-cabling' },
+  { icon:Network,title:'Networking & fibre',text:'Data networks, fibre links and communications.',slug:'networking-fibre' },
+  { icon:RadioTower,title:'Intercom & PA',text:'Clear communication across buildings and sites.',slug:'intercom-public-address' },
+  { icon:Cpu,title:'Building automation',text:'Integrated controls and responsive environments.',slug:'building-automation' },
+  { icon:CheckCircle2,title:'Integration & support',text:'Testing, commissioning and dependable handover.',slug:'integration-testing-commissioning' },
 ];
 
 export default function App(){
@@ -70,7 +70,7 @@ export default function App(){
     <section className="services-section" id="services"><div className="service-content">
       <p className="eyebrow"><span className="eyebrow-dot"/> THE ELV DISCIPLINES</p><h2>ONE BUILDING.<br/><em>MANY SYSTEMS.</em></h2>
       <p className="services-intro">CPS delivers coordinated ELV and intelligent-building solutions for residential, commercial and institutional environments.</p>
-      <div className="capability-grid">{capabilities.map(({icon:Icon,title,text})=><article className="capability" key={title}><Icon size={18}/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+      <div className="capability-grid">{capabilities.map(({icon:Icon,title,text,slug})=><a className="capability-link" href={`/services/${slug}/`} key={slug}><article className="capability"><Icon size={18}/><div><h3>{title}</h3><p>{text}</p><span className="capability-more">EXPLORE SERVICE ↗</span></div></article></a>)}</div>
       <a className="tour-link" href="/tour.html">TAKE THE INTERACTIVE 3D HOUSE TOUR <ArrowUpRight size={16}/></a>
     </div></section>
     <section className="contact-section" id="contact"><div className="contact-content">
